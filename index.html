@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TEMTE Worship</title>
+    <style>
+        body { font-family: Arial, sans-serif; background-color: black; color: white; }
+        .gold { color: gold; }
+        .countdown { font-size: 2em; margin: 20px; }
+        @media (max-width: 600px) {
+            body { font-size: 90%; }
+        }
+    </style>
+</head>
+<body>
+    <h1 class="gold">Welcome to TEMTE Worship</h1>
+    <div class="countdown" id="countdown"></div>
+    
+    <script>
+        const countdownDate = new Date("August 2, 2026 16:00:00").getTime();
+        const countdownFunction = setInterval(() => {
+            const now = new Date().getTime();
+            const distance = countdownDate - now;
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+            document.getElementById("countdown").innerHTML = `${days}d ${hours}h ${minutes}m ${seconds}s`;
+            if (distance < 0) {
+                clearInterval(countdownFunction);
+                document.getElementById("countdown").innerHTML = "Event has started!";
+            }
+        }, 1000);
+    </script>
+    
+    <h2 class="gold">Minister Bios</h2>
+    <p><strong>Korede Akapo:</strong> Description about Korede Akapo.</p>
+    <p><strong>Godsent Aluede:</strong> Description about Godsent Aluede.</p>
+    
+    <h2 class="gold">Bank Details</h2>
+    <p>Sterling Bank Account: 0012589057</p>
+    
+    <h2 class="gold">Connect with us on WhatsApp</h2>
+    <a href="https://wa.me/your_whatsapp_number" target="_blank" class="gold">Chat with us</a>
+</body>
+</html>
